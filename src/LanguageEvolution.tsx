@@ -582,7 +582,7 @@ const SceneSiklus: React.FC<{ durationInFrames: number }> = ({
     frame,
     [0, durationInFrames],
     [0, 320],
-    { ...CLAMP, easing: Easing.inOut(Easing.sine) }
+    { ...CLAMP, easing: Easing.inOut(Easing.sin) }
   );
 
   const noteOpacity = interpolate(
