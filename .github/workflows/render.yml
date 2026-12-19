@@ -1,0 +1,31 @@
+name: Render Remotion Video
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode dari repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instal library Remotion
+        run: npm install
+
+      - name: Siapkan browser headless
+        run: npx remotion browser ensure
+
+      - name: Render video MP4
+        run: npx remotion render src/index.ts LanguageEvolution out/video.mp4
+
+      - name: Upload hasil video
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-language-evolution
+          path: out/video.mp4
