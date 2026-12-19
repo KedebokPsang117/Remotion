@@ -24,9 +24,10 @@ jobs:
 
       - name: Deteksi ID otomatis & Render video MP4
         run: |
-          COMP_ID=$(grep -oE 'id=["'"'"'][^"'"'"']+["'"'"']' src/Root.tsx | head -n 1 | sed -E 's/id=["'"'"']([^"'"'"']+)["'"'"']/\1/')
+          COMP_ID=$(grep -rhoE 'id=["'"'"'][^"'"'"']+["'"'"']' src/ | head -n 1 | sed -E 's/id=["'"'"']([^"'"'"']+)["'"'"']/\1/')
           echo "ID Terdeteksi: $COMP_ID"
           npx remotion render src/index.ts "$COMP_ID" "out/${COMP_ID}.mp4"
+
 
       - name: Upload hasil video
         uses: actions/upload-artifact@v4
